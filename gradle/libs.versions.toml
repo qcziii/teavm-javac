@@ -1,3 +1,4 @@
+# Modified in 2026 by qcziii: the TeaVM version points at the fork release (see FORK.md).
 [versions]
 
 teavm = "0.18.0-compat.1"
