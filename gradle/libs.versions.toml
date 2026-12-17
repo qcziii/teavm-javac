@@ -1,6 +1,6 @@
 [versions]
 
-teavm = "0.17.0"
+teavm = "0.18.0-compat.1"
 asm = "9.8"
 junit-jupiter = "5.11.4"
 

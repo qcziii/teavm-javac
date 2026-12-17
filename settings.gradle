@@ -12,10 +12,23 @@
  *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
+ *
+ *  Modified in 2026 by qcziii: optional local Maven repository for the TeaVM fork release
+ *  (property teavm.fork.repo), see FORK.md.
  */
+
+// Local Maven repository unpacked from the release archive of the TeaVM fork
+// (teavm-<version>-maven-repo.zip, SHA-256 checked before unpacking). Pass it as
+// -Pteavm.fork.repo=/path/to/unpacked/repository; it serves only the org.teavm group.
 
 pluginManagement {
      repositories {
+         if (settings.providers.gradleProperty("teavm.fork.repo").present) {
+             maven {
+                 url = uri(file(settings.providers.gradleProperty("teavm.fork.repo").get()))
+                 content { includeGroup("org.teavm") }
+             }
+         }
          maven { url = uri("https://teavm.org/maven/repository") }
          mavenCentral()
          mavenLocal()
@@ -25,6 +38,12 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositories {
+        if (settings.providers.gradleProperty("teavm.fork.repo").present) {
+            maven {
+                url = uri(file(settings.providers.gradleProperty("teavm.fork.repo").get()))
+                content { includeGroup("org.teavm") }
+            }
+        }
         maven { url = uri("https://teavm.org/maven/repository") }
         mavenCentral()
         mavenLocal()
