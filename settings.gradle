@@ -19,14 +19,17 @@
 
 // Local Maven repository unpacked from the release archive of the TeaVM fork
 // (teavm-<version>-maven-repo.zip, SHA-256 checked before unpacking). Pass it as
-// -Pteavm.fork.repo=/path/to/unpacked/repository; it serves only the org.teavm group.
+// -Pteavm.fork.repo=/path/to/unpacked/repository; it serves the org.teavm group exclusively (exclusiveContent):
+// no org.teavm artifact is resolved from any other repository.
 
 pluginManagement {
      repositories {
          if (settings.providers.gradleProperty("teavm.fork.repo").present) {
-             maven {
-                 url = uri(file(settings.providers.gradleProperty("teavm.fork.repo").get()))
-                 content { includeGroup("org.teavm") }
+             exclusiveContent {
+                 forRepository {
+                     maven { url = uri(file(settings.providers.gradleProperty("teavm.fork.repo").get())) }
+                 }
+                 filter { includeGroup("org.teavm") }
              }
          }
          maven { url = uri("https://teavm.org/maven/repository") }
@@ -39,9 +42,11 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories {
         if (settings.providers.gradleProperty("teavm.fork.repo").present) {
-            maven {
-                url = uri(file(settings.providers.gradleProperty("teavm.fork.repo").get()))
-                content { includeGroup("org.teavm") }
+            exclusiveContent {
+                forRepository {
+                    maven { url = uri(file(settings.providers.gradleProperty("teavm.fork.repo").get())) }
+                }
+                filter { includeGroup("org.teavm") }
             }
         }
         maven { url = uri("https://teavm.org/maven/repository") }
