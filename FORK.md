@@ -31,7 +31,7 @@ compiler from them. They are used only inside the build and are not part of this
 
 - This fork keeps the licensing statement of upstream (Apache License 2.0 for the project, GPLv2 with the
   Classpath Exception for the OpenJDK components). Upstream has no `LICENSE` file at the moment; a request to add
-  one is pending.
+  one will be requested.
 - No release and no binaries are published from this fork until that is clarified. When binaries are published,
   the same release will carry the exact corresponding OpenJDK sources (the commit used by the build), the sources
   of this fork, the build script and the license texts, to meet the GPLv2 obligations.
